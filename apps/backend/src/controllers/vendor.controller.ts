@@ -85,7 +85,7 @@ export const getVendorById = async (req:Request, res:Response, next:NextFunction
     }
     catch(error){
         next(error);
-    }   
+    }
 };
 
 export const updateVendor = async(req:Request, res:Response, next:NextFunction)=>{

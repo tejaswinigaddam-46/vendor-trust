@@ -25,7 +25,6 @@ return {
 		totalPage: Math.ceil(total/limit)
 		}
 };
-
 };
 
 export const getVendorById = async (id:number) => {
