@@ -1,14 +1,5 @@
-import {createUserInput,updateUserInput } from '../validators/user.validator';
+import {createUserInput, updateUserInput } from '../validators/user.validator';
 import {pool} from '../config/database';
-CREATE TABLE users (
-    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(255) NOT NULL,
-    password_hash TEXT NOT NULL,
-    role VARCHAR(20) NOT NULL
-        CHECK (role IN ('ADMIN', 'REVIEWER')),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
 
 export const createUser = async(input:createUserInput)=>{
     const query = `INSERT INTO users (name,email,password_hash, role) 
@@ -18,10 +9,10 @@ export const createUser = async(input:createUserInput)=>{
     return result.rows[0];
 };
 
-export const updateUser = async(id:number,input:udpateUserInput)=>{
-    const fields = Object.keys(input) as Array<keyof udpateUserInput>;
+export const updateUser = async(id:number,input: updateUserInput)=>{
+    const fields = Object.keys(input) as Array<keyof updateUserInput>;
     const setClause = fields.map((field,index)=>`${field}=$${index+1}`).join(',');
-    const values = fields.map((field)=>input[field]);
+    const values: (string | number | undefined)[] = fields.map((field)=>input[field]);
     values.push(id);
     const query = `UPDATE users SET ${setClause} where id=$${values.length} RETURNING *;`;
     const result = await pool.query(query,values);
@@ -40,7 +31,7 @@ export const getUserCount = async()=>{
     return result.rows[0].count;
 };
 
-export const getUsersById = async(id:number)=>{
+export const getUserById = async(id:number)=>{
     const query = `SELECT * FROM users WHERE id = $1`;
     const result = await pool.query(query,[id]);
     return result.rows[0];

@@ -2,9 +2,9 @@ import {z} from 'zod';
 
 export const createVendorSchema = z.object({
 	company_name: z.string().trim().min(2).max(200),
-	website: z.string().url().optional().or(z.literal('')),
+	website: z.url().optional().or(z.literal('')),
 	country: z.string().trim().min(2).max(100),
-	contact_email: z.string().email().max(255)
+	contact_email: z.email().max(255)
 });
 
 export type CreateVendorInput = z.infer<typeof createVendorSchema>;

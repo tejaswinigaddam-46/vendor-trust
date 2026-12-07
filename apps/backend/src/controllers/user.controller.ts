@@ -13,7 +13,7 @@ try{
         });
     }
     const user = await userService.createUser(validatedData.data);
-    return res.status.(201).json({
+    return res.status(201).json({
         success:true,
         data: user
     });
@@ -25,6 +25,14 @@ catch(error){
 
 export const updateUser = async(req:Request, res:Response, next:NextFunction) =>{
 try{
+    const id = Number(req.params.id);
+    if(!Number.isInteger(id) || id<0){
+        return res.status(400).json({
+            success: false,
+            message: "Invalid vendor Id"
+        });
+    }
+
     const validatedData = updateUserSchema.safeParse(req.body);
     if(!validatedData.success){
         return res.status(400).json({
@@ -32,7 +40,7 @@ try{
             message: "Invalid input data"
         });
     }
-    const user = await userService.updateUser(validatedData.data);
+    const user = await userService.updateUser(id, validatedData.data);
     return res.status(201).json({
         success:true,
         data: user
@@ -45,8 +53,8 @@ catch(error){
 
 export const getAllUsers = async(req:Request, res:Response, next:NextFunction) =>{
 try{
-    const page = req.query.page ?? 1;
-    const limit = req.query.limit ?? 10;
+    const page = Number(req.query.page ?? 1);
+    const limit = Number(req.query.limit ?? 10);
 
     if(!Number.isInteger(page)|| !Number.isInteger(limit)){
         return res.status(400).json({
@@ -55,7 +63,7 @@ try{
         });
     }
 
-    const result = await userService.getAllUsers(page.limit);
+    const result = await userService.getAllUsers(page, limit);
     return res.status(201).json({
         success:true,
         data: result.user,

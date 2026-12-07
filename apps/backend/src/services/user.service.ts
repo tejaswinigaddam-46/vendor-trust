@@ -10,11 +10,10 @@ export const getAllUsers = async(page:number, limit:number)=>{
     const offset = (page-1)*limit;
     const [user,total] = await Promise.all([
         userRepository.getAllUsers(limit,offset),
-        userRepository.getUserCount();
-    ];
-    );
+        userRepository.getUserCount(),
+    ]);
     return {
-        users,
+        user,
         pagination : {
             page,
 		    limit,
@@ -29,8 +28,8 @@ export const getUserById = async (id:number)=>{
     return user;
 };
 
-export const updateUser = async(input:updateUserInput)=>{
-    const user = await userRepository.updateUser(input);
+export const updateUser = async(id:number, input:updateUserInput)=>{
+    const user = await userRepository.updateUser(id, input);
     return user;
 };
 

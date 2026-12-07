@@ -1,5 +1,5 @@
 import {pool} from '../config/database';
-import {CreateVendorInput} from '../validators/vendor.validator';
+import {CreateVendorInput, UpdateVendorInput} from '../validators/vendor.validator';
 
 
 export const createVendor = async (input: CreateVendorInput) =>{
@@ -34,7 +34,7 @@ export const getVendorById = async(id:number)=>{
 export const updateVendor = async(id:number,  data:UpdateVendorInput)=>{
     const fields = Object.keys(data) as Array<keyof UpdateVendorInput>;
     const setClause = fields.map((field,index)=>`${field} = $${index+1}`).join(', ');
-    const values = fields.map((field) => data[field]);
+    const values: (string | number | undefined)[] = fields.map((field) => data[field]);
     values.push(id);
     const query = `UPDATE vendors SET ${setClause} where id=$${values.length} RETURNING *;`;
     const result = await pool.query(query, values);
