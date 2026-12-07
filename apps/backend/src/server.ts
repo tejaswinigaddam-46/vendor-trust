@@ -3,6 +3,8 @@ import cors  from 'cors';
 import dotenv from 'dotenv';
 import { pool } from './config/database';
 import vendorRouter from './routes/vendor.routes';
+import userRouter from './routes/user.routes';
+import {errorHandler} from './middleware/error.middleware';
 
 dotenv.config();
 
@@ -42,6 +44,8 @@ app.get('/api/health/db', async (req, res) => {
 
 // business routes
 app.use('/api/vendors', vendorRouter);
+app.use('/api/users', userRouter);
+app.use(errorHandler);
 
 
 const PORT = process.env.PORT || 4000;
